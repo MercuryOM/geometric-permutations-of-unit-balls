@@ -1,0 +1,6 @@
+acdb leaves 375 excluded 20 smallest positive test margin >= 88012 / 10^9
+abcd leaves 6051 excluded 155 smallest positive test margin >= 2011 / 10^9
+unordered pairs: distance 24 ABCD/ACDB 24 adjacent 18 remaining triangles 0
+
+second Counter({'bound': 355, 'out': 20}) leaves 375 max depth 16
+first Counter({'gain': 3985, 'base': 1911, 'out': 155}) leaves 6051 max depth 26
