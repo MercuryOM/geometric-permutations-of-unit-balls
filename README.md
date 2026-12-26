@@ -1,6 +1,6 @@
 # Geometric permutations of non-overlapping unit balls
 
-**MercuryOM · Computer-assisted research manuscript · 27 December 2026**
+**MercuryOM · Research manuscript and Lean 4 proof · 27 December 2026**
 
 Can two oriented lines meet the same four congruent balls in the orders **ABCD** and **ACDB**? This manuscript gives a computer-assisted proof that these orders are incompatible. It addresses Conjecture 1 of Ha, Cheong, Goaoc and Yang, [Geometric permutations of non-overlapping unit balls revisited](https://doi.org/10.1016/j.comgeo.2015.12.003) ([author manuscript, §4](https://arxiv.org/pdf/1407.0795#page=8)).
 
@@ -8,7 +8,7 @@ Can two oriented lines meet the same four congruent balls in the orders **ABCD**
 
 Consider a finite family of congruent closed Euclidean balls of positive radius with pairwise disjoint interiors. A transversal meets every ball. Tangencies are allowed, except that a line tangent to two balls at the same contact point is excluded. An order and its reversal count as one geometric permutation.
 
-For every dimension $d\ge 2$ and every $n\ge 4$, the maximum number of geometric permutations is **two**. In dimension one it is one. The new upper-bound cases addressed here are four, five and six balls in dimensions at least three. The two-order lower bound was already known. The result does not concern arbitrary radii or general convex bodies.
+For every dimension $d\ge 2$ and every $n\ge 4$, the maximum number of geometric permutations is **two**. In dimension one it is one. The missing upper-bound cases relative to Ha et al. addressed here are four, five and six balls in dimensions at least three. The two-order lower bound was already known. The result does not concern arbitrary radii or general convex bodies.
 
 ## How the proof works
 
@@ -32,6 +32,12 @@ python -B verify.py
 
 The first command checks [trees.txt](trees.txt) using rational arithmetic and enumerates the four-label orders. The second constructs a covering from scratch using integer bounds. The ABCD and ACDB tests have 6,051 and 375 leaves respectively. Of 66 unordered pairs of orders, 18 survive the two exclusions and no three are pairwise compatible. See [reference output](checks.txt). To regenerate the trees in a working copy, use the --emit option of verify.py.
 
-These computations check the two scalar inequalities and the finite enumeration. The geometric reduction and the argument for arbitrary family sizes require mathematical review. This version does not claim Lean verification or external peer review.
+## Lean 4 verification
+
+[Main theorems](lean/Result.lean) · [Transversal semantics](lean/Semantics.lean) · [All positive radii and direct coordinate checks](lean/supplement/Bridge.lean) · [Build and replay](lean/README.md)
+
+The Lean proof covers the geometric reduction, all 6,426 certificate leaves, the count and sharpness. It uses alternative intermediate arguments in places. The Python programs above provide separate arithmetic checks. Neither their output nor a verifier success flag is assumed in the theorem statements.
+
+An independent AI-assisted local audit rebuilt the 23 modules and replayed the proof and supplementary declarations with Lean's checker, con-leche and con-ron. All three rejected a deliberately corrupted proof. The audit reused cached Mathlib dependencies. This is a preprint without external peer review.
 
 AI tools contributed substantially to the mathematical arguments, code, verification, internal review and writing. All rights reserved for original contributions.
